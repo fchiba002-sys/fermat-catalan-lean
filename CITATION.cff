@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "The Fermat-Catalan conjecture (formal-conjectures statement) in Lean, from OpenAI's formal proof of the abc conjecture"
+version: "1.0.0"
+date-released: "2026-12-13"
+doi: "10.5281/zenodo.25149216"
+license: "Apache-2.0"
+repository-code: "https://github.com/fchiba002-sys/fermat-catalan-lean"
+url: "https://doi.org/10.5281/zenodo.25149216"
+authors:
+  - family-names: "Chiba"
+    given-names: "Fumito"
+    orcid: "https://orcid.org/0009-0004-3363-0065"
+    affiliation: "Independent Researcher, Tokyo, Japan"
+abstract: >-
+  A Lean 4 proof of the Fermat-Catalan conjecture in the formulation of Google DeepMind's formal-conjectures
+  (FermatCatalanConjecture.fermat_catalan, commit 8d74a57a) and of its fixed-exponent variant, obtained by
+  composing the classical deduction from the abc conjecture (Darmon and Granville, 1995, Section 5b) with
+  OpenAI's Lean theorem OAI.NumberTheory.ABC.Effective.log_radical_bound (openai/math, commit 0a7d702).
+  Checked with Comparator against the formal-conjectures statement; standard axioms only.
+keywords:
+  - Lean 4
+  - formal verification
+  - Fermat-Catalan conjecture
+  - abc conjecture
+  - generalized Fermat equation
+  - Comparator

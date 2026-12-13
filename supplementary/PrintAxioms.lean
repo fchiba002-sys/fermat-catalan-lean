@@ -1,0 +1,6 @@
+import ComparatorChallenges.FermatCatalanSolution
+#print axioms FermatCatalanConjecture.fermat_catalan
+#print axioms FermatCatalanConjecture.fermat_catalan.variants.darmon_granville
+#print axioms FermatCatalanFromABC.fermatCatalan_of_logRadicalBound
+#print axioms FermatCatalanFromABC.darmonGranville_of_logRadicalBound
+#print axioms FermatCatalanFromABC.fermat_catalan_outside_box_openai

@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for release 1.0.0. Palomar reserves authors and maintainers for humans; AI use is
+# recorded under automation.
+version: "v0.4"
+
+project:
+  name: "The Fermat-Catalan conjecture (formal-conjectures statement) from OpenAI's formal proof of the abc conjecture"
+  description: >-
+    A Lean 4 proof of the Fermat-Catalan conjecture in the formulation of Google DeepMind's formal-conjectures
+    (FermatCatalanConjecture.fermat_catalan at commit 8d74a57a, labelled research open there): the set of value
+    triples (a^m, b^n, c^k), where a, b, c are positive pairwise coprime integers, m, n, k are positive integers,
+    a^m + b^n = c^k and 1/m + 1/n + 1/k < 1, is finite. Also proved is its variant for fixed exponents
+    (finitely many coprime triples (a, b, c), as in the theorem of Darmon and Granville). The proof formalizes the
+    classical deduction of the conjecture from the abc conjecture (Darmon and Granville 1995, Section 5b, using
+    1/m + 1/n + 1/k <= 41/42) and composes it with OpenAI's Lean theorem
+    OAI.NumberTheory.ABC.Effective.log_radical_bound (openai/math, commit 0a7d702), an explicit abc inequality.
+    OpenAI's Lean development has been checked independently (A. Sutherland, MIT, and a replication run for this
+    project); the informal argument behind it has not yet been refereed. The bound is astronomical (every value
+    triple has c^k < tow_4(134,400,002)) and no list of solutions follows.
+  authors:
+    - "Fumito Chiba"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Fumito Chiba"
+
+# repository: omitted -- this repository contains the substantive development of the bridge; OpenAI's development
+# is a dependency, copied in by scripts/vendor_openai_closure.py and not redistributed here.
+
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11D41", "11D75", "68V20"]
+
+sources:
+  - title: "On the equations z^m = F(x, y) and Ax^p + By^q = Cz^r"
+    authors:
+      - "Henri Darmon"
+      - "Andrew Granville"
+    id: "doi:10.1112/blms/27.6.513"
+    type: paper
+    location: "Bull. London Math. Soc. 27 (1995), no. 6, 513-543; Section 5b and Theorem 2"
+    relationship: formalizes
+    note: >-
+      Section 5b deduces the Fermat-Catalan conjecture from the abc conjecture with the bound
+      1/p + 1/q + 1/r <= 41/42; the Lean bridge formalizes this deduction, with OpenAI's explicit abc
+      inequality (eta = 1/42) in place of the classical abc conjecture. The fixed-exponent variant is their
+      Theorem 2, proved there unconditionally via Faltings' theorem; here it is derived from abc instead.
+    author_endorsement: not-contacted
+  - title: "The abc conjecture"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: paper
+    location: "openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1, manuscript dated 2026-12-11"
+    relationship: other
+    note: >-
+      Not the recorded result: the proof uses the abc inequality of this manuscript through its Lean
+      formalization (OAI.NumberTheory.ABC.Effective.log_radical_bound). The manuscript has not been refereed.
+      Its Lean development was machine-checked by A. Sutherland (MIT, https://math.mit.edu/~drew/abc/) and
+      the check was replicated for this project.
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean"
+    relationship: builds-on
+    note: >-
+      The Challenge is this file with four changes (a header comment; import Mathlib instead of
+      FormalConjecturesUtil; the two category attribute lines removed). Definitions and statements unchanged;
+      the diff is in reference/upstream_vs_challenge.diff.
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    relationship: builds-on
+    note: >-
+      The Solution imports OAI.NumberTheory.ABC.Effective.Main and applies log_radical_bound. Independent
+      machine verification of that development: https://math.mit.edu/~drew/abc/ (A. Sutherland).
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/54bf62b24ebd9ae34f989d375e2a3bff385fca89/lean/openai_unconditional"
+    relationship: independent
+    note: >-
+      M. V. Prizmic (2026-12-12; Zenodo doi:10.5281/zenodo.25134529): a Lean proof of formal-conjectures'
+      fermatCatalanConjecture from OpenAI's abc theorem (OAI.NumberTheory.ABC.abc.variants.lt_constant_mul); its
+      README at that commit states that the official comparator tool was not run. This repository's
+      Challenge/Solution pair was developed separately and is checked with Comparator against the
+      formal-conjectures statements.
+  - id: "https://github.com/peilinliu66-dev/jsp-000031-lean/tree/51641a4469262c02a77102b2e742a3fd3720cf4b"
+    relationship: independent
+    note: >-
+      P. Liu (2026-12-12): Lean formalization of effective Fermat-Catalan bounds from OpenAI's log_radical_bound,
+      including the tower estimate C < T_4(3,200,000(d+2)+2) with d <= 42, and the correctness of a finite
+      enumeration below that bound; finiteness is stated in its own formulation.
+
+status:
+  scope: >-
+    Formalized and checked with Comparator: the two formal-conjectures statements fermat_catalan and
+    fermat_catalan.variants.darmon_granville, unchanged, proved from OpenAI's log_radical_bound; also the explicit
+    bound FermatCatalanFromABC.fermat_catalan_outside_box_openai. Not formalized: the tower estimate
+    exp(heightThreshold(1/42)) < tow_4(134,400,002), which is a hand computation; any determination of the
+    solutions. The Challenge was elaborated with Mathlib d13f23b7 rather than formal-conjectures' own Mathlib pin.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        AI agent sessions wrote the Lean bridge, the Comparator package, the scripts and the documentation, and
+        compared the Challenge with the formal-conjectures file. A separate agent session operated the
+        network-isolated verification run (Lean v4.34.1, standalone Comparator v4.34.0, lean4export v4.34.0,
+        landrun v0.2.0). Lean names were checked with #check in a local Lean v4.36.0 / Mathlib fc4f59e5 environment.
+      cost:
+        wall_time: "about two hours of agent work for the Lean files and their check, on 2026-12-13"
+        spend_usd: "not tracked"
+        hardware: "local machine (Intel i7-12700KF, 32 GB RAM, WSL2 Ubuntu 24.04)"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Fumito Chiba conceived the project, directed the work and decided what to release. The Lean files, the
+    scripts and the documentation were written by AI systems (Claude models by Anthropic) set up by the author
+    and working under the author's direction; the proofs are checked by the Lean kernel and by Comparator.
+    OpenAI's abc development was produced and released by OpenAI.
+
+fidelity:
+  divergences: >-
+    None in the definitions or statements. The Challenge was elaborated with Mathlib d13f23b7 (Lean v4.34.1)
+    instead of formal-conjectures' pin (Lean v4.33.1 at 8d74a57a), and the two category attributes (metadata)
+    were removed.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement audit: the Challenge was compared with the formal-conjectures file by diff; undoing the four
+    documented changes reproduces the original byte for byte (SHA-256 8f64dcbc...d071). A negative control (the
+    conjecture redefined as True) is rejected by Comparator. OpenAI's abc statements were audited against the
+    classical Masser-Oesterle conjecture by an AI agent; the abc development itself was machine-checked by
+    A. Sutherland (MIT) and in a replication run for this project.
+
+alignment:
+  namespace: "FermatCatalanConjecture"
+  statements:
+    - source: "Darmon-Granville 1995, Section 5b (abc implies Fermat-Catalan)"
+      lean: "FermatCatalanConjecture.fermat_catalan"
+      module: "ComparatorChallenges.FermatCatalanSolution"
+      status: "proved (from OpenAI's log_radical_bound)"
+      note: "Statement is formal-conjectures' fermatCatalanConjecture, unchanged."
+    - source: "Darmon-Granville 1995, Theorem 2 (fixed exponents, case A = B = C = 1)"
+      lean: "FermatCatalanConjecture.fermat_catalan.variants.darmon_granville"
+      module: "ComparatorChallenges.FermatCatalanSolution"
+      status: "proved (from OpenAI's log_radical_bound, not via Faltings)"
+      note: "Coprimality is Set.Pairwise on {a, b, c}; the case a = b is handled separately in the proof."
+
+acknowledgements: >-
+  OpenAI's abc formalization; Google DeepMind's formal-conjectures; Mathlib; the Comparator and lean4export tools;
+  A. Sutherland's independent verification of OpenAI's development.

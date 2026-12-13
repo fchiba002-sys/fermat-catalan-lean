@@ -1,0 +1,40 @@
+--- a/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean
++++ b/ComparatorChallenges/FermatCatalanChallenge.lean
+@@ -13,9 +13,20 @@
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ -/
++/-
++Comparator challenge derived from formal-conjectures (see NOTICE).
++This file is formal-conjectures `FormalConjectures/Wikipedia/FermatCatalanConjecture.lean` at commit
++8d74a57aadafa82413b97f04af34c2b363427eef (2,583 bytes, SHA-256
++8f64dcbce7e19bbd289e07bc5a914415bca3d485fe1492ccf9b0ca32e9afd071), with exactly these changes:
++  1. `public import FormalConjecturesUtil`  →  `public import Mathlib`
++  2. the line `@[category research open, AMS 11]` before `fermat_catalan` is removed
++  3. the line `@[category research solved, AMS 11]` before `fermat_catalan.variants.darmon_granville` is removed
++  4. this comment block is added.
++Everything else (the license, the three definitions, the two statements with `sorry`) is unchanged.
++-/
+ module
+ 
+-public import FormalConjecturesUtil
++public import Mathlib
+ 
+ /-!
+ # Fermat-Catalan conjecture
+@@ -55,7 +66,6 @@
+ $(a^m, b^n, c^k)$ where $a, b, c$ are positive coprime integers and $m, n, k$ are positive integers satisfying
+ $\frac 1 m + \frac 1 n + \frac 1 k < 1$.
+ -/
+-@[category research open, AMS 11]
+ theorem fermat_catalan : fermatCatalanConjecture := by
+   sorry
+ 
+@@ -64,7 +74,6 @@
+ for any fixed choice of positive integers m, n and k satisfying $\frac 1 m + \frac 1 n + \frac 1 k < 1$,
+ only finitely many coprime triples $(a, b, c)$ solving $a^m + b^n = c^k$ exist.
+ -/
+-@[category research solved, AMS 11]
+ theorem fermat_catalan.variants.darmon_granville
+     (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k)
+     (H : (1 / m : ℝ) + 1 / n + 1 / k < 1) :

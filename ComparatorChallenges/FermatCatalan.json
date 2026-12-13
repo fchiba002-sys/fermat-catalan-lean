@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ComparatorChallenges.FermatCatalanChallenge",
+  "solution_module": "ComparatorChallenges.FermatCatalanSolution",
+  "theorem_names": [
+    "FermatCatalanConjecture.fermat_catalan",
+    "FermatCatalanConjecture.fermat_catalan.variants.darmon_granville"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

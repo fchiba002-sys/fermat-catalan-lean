@@ -1,0 +1,6 @@
+# Lake build state
+/.lake/
+# OpenAI's files, copied in by scripts/vendor_openai_closure.py (not redistributed here)
+/OAI/
+/ComparatorChallenges/ClassicalABC.lean
+/ComparatorChallenges/EffectiveABC.lean

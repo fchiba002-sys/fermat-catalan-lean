@@ -1,0 +1,23 @@
+# Minimal Lake workspace for the Fermat-Catalan files and OpenAI's abc development (openai/math @ 0a7d702).
+# Same package-level option as OpenAI's lakefile.lean (autoImplicit := false); requires only Mathlib, at the
+# commit OpenAI pins; lake-manifest.json carries OpenAI's manifest entries for Mathlib and its dependencies.
+# OpenAI's files (the import closure of its abc targets) are copied in by scripts/vendor_openai_closure.py.
+name = "OAI"
+version = "0.1.0"
+defaultTargets = ["ComparatorChallenges", "OAI"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+globs = ["ComparatorChallenges.+"]

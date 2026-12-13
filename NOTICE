@@ -1,0 +1,39 @@
+Third-party material in this repository
+=======================================
+
+This repository is licensed under the Apache License, Version 2.0 (the file LICENSE). Both upstream projects
+below are distributed under the same licence.
+
+1. formal-conjectures (Google DeepMind)
+   https://github.com/google-deepmind/formal-conjectures, commit 8d74a57aadafa82413b97f04af34c2b363427eef
+   Copyright 2025 The Formal Conjectures Authors. Licensed under the Apache License, Version 2.0.
+
+   - reference/formal-conjectures_8d74a57a/FermatCatalanConjecture.lean
+       verbatim copy of FormalConjectures/Wikipedia/FermatCatalanConjecture.lean
+       (2,583 bytes, SHA-256 8f64dcbce7e19bbd289e07bc5a914415bca3d485fe1492ccf9b0ca32e9afd071)
+   - ComparatorChallenges/FermatCatalanChallenge.lean
+       the same file, MODIFIED: a comment block added, the import FormalConjecturesUtil replaced by Mathlib, and
+       the two `category` attribute lines removed (see reference/upstream_vs_challenge.diff)
+   - ComparatorChallenges/FermatCatalanSolution.lean
+       repeats the three definitions and the two theorem statements (with their docstrings) of that file
+
+2. openai/math (OpenAI)
+   https://github.com/openai/math, commit 0a7d702ba75db81ba09de7600adeefcd637588c1
+   Licensed under the Apache License, Version 2.0 (the LICENSE files at the repository root and in lean/ at that
+   commit).
+
+   - ComparatorChallenges/FermatCatalanSolution.lean
+       restates the statement of OAI.NumberTheory.ABC.Effective.log_radical_bound as the definition
+       LogRadicalBoundOf (generic in the threshold and the radical), and imports OpenAI's module
+       OAI.NumberTheory.ABC.Effective.Main
+   - lean-toolchain
+       byte-identical to openai/math's lean/lean-toolchain
+   - lake-manifest.json
+       the entries of openai/math's lean/lake-manifest.json for Mathlib and its dependencies, unchanged
+   - OpenAI's Lean files are NOT included. scripts/vendor_openai_closure.py copies them from a checkout of
+     openai/math; copied files remain under OpenAI's licence and keep their own headers.
+
+3. Mathlib (leanprover-community), Apache License 2.0: a dependency, not redistributed.
+
+All other files (the bridge in namespace FermatCatalanFromABC, the README, the scripts, CITATION.cff,
+SHA256SUMS) are the author's own work, licensed under the Apache License, Version 2.0.
